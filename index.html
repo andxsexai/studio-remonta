@@ -2,21 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#171c16">
   <title>Студия ремонта — строительство домов и ремонт квартир под ключ</title>
   <meta name="description" content="Строим загородные дома, делаем ремонт квартир, ресторанов и СПА. Посмотрите фото до и после ремонта и обсудите проект со студией по телефону 8 977 583-70-61.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Студия ремонта">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Современный дом в сосновом лесу на закате">
   <meta property="og:title" content="Студия ремонта — от проекта до ключей">
   <meta property="og:description" content="Строительство домов, ремонт квартир и коммерческих пространств. Фото и видео с объектов.">
   <link rel="canonical" href="https://andxsexai.github.io/studio-remonta/">
   <meta property="og:url" content="https://andxsexai.github.io/studio-remonta/">
-  <meta property="og:image" content="https://andxsexai.github.io/studio-remonta/assets/house.webp">
+  <meta property="og:image" content="https://andxsexai.github.io/studio-remonta/assets/preview.jpg">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/house.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="studio.js"></script>
-  <script defer src="space.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="studio.js?v=2"></script>
+  <script defer src="space.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -121,9 +131,16 @@
       <div class="eyebrow">Контакты</div>
       <h2>Обсудим ваш проект?</h2>
       <a class="big-phone" href="tel:+79775837061">8 977 583-70-61</a>
-      <div class="foot"><a class="brand" href="#home"><img src="assets/mark.svg" alt=""><span>Студия<br>ремонта</span></a><a href="#home">Наверх</a></div>
+      <div class="foot"><a class="brand" href="#home"><img src="assets/mark.svg" alt=""><span>Студия<br>ремонта</span></a><button data-open="privacy">Данные и cookies</button><a href="#home">Наверх</a></div>
     </footer>
   </main>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <h2 id="privacy-title">Данные и cookies</h2>
+    <p>Лендинг не устанавливает cookies, не сохраняет настройки в браузере и не использует рекламные или аналитические счётчики. Фотографии, видео и шрифты загружаются с сайта студии.</p>
+    <p>Сайт размещён на GitHub Pages. Для защиты сервиса GitHub записывает IP-адреса посетителей в технический журнал. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Подробнее у GitHub</a></p>
+    <p>Кнопки звонка и СМС открывают приложение на вашем устройстве. Сайт не сохраняет ваш номер и текст сообщения.</p>
+  </dialog>
   <dialog id="order" aria-labelledby="order-title">
     <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <div class="eyebrow">Студия ремонта</div><h2 id="order-title">Обсудить проект</h2>
