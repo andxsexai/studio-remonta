@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c16">
+  <title>Студия ремонта — строительство домов и ремонт квартир под ключ</title>
+  <meta name="description" content="Строим загородные дома, делаем ремонт квартир, ресторанов и СПА. Посмотрите фото до и после ремонта и обсудите проект со студией по телефону 8 977 583-70-61.">
+  <meta property="og:title" content="Студия ремонта — от проекта до ключей">
+  <meta property="og:description" content="Строительство домов, ремонт квартир и коммерческих пространств. Фото и видео с объектов.">
+  <link rel="canonical" href="https://andxsexai.github.io/studio-remonta/">
+  <meta property="og:url" content="https://andxsexai.github.io/studio-remonta/">
+  <meta property="og:image" content="https://andxsexai.github.io/studio-remonta/assets/house.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/house.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="studio.js"></script>
+  <script defer src="space.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7.3 3.1 10 8.4c.3.64-.1 1.32-.7 1.83L8 11.4c1.22 2.12 2.8 3.64 4.9 4.82l1.22-1.4c.47-.55 1.2-.78 1.83-.47l4.91 2.36c.67.33.96 1 .77 1.75-.51 2.07-2.19 3.27-4.21 3.1C10.04 20.95 2.7 13.58 2.3 6.33c-.12-2 1.08-3.6 3.18-4.05.78-.16 1.48.17 1.82.82Z"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.75Q7 3 8.65 4L20 11q1.6 1 0 2L8.65 20Q7 21 7 19.25Z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2"/></symbol>
+  </svg>
+  <main>
+    <section id="home" class="hero" aria-label="Студия ремонта">
+      <div class="backdrop" aria-hidden="true">
+        <img class="scene active" src="assets/house.webp" fetchpriority="high" alt="">
+        <img class="scene" src="assets/flat.webp" fetchpriority="low" alt="">
+        <img class="scene" src="assets/spa.webp" fetchpriority="low" alt="">
+      </div>
+      <div class="shade"></div>
+      <canvas id="molecules" aria-hidden="true"></canvas>
+      <header>
+        <a class="brand" href="#home" aria-label="Студия ремонта, главная"><img src="assets/mark.svg" alt=""><span>Студия<br>ремонта</span></a>
+        <nav aria-label="Основное меню">
+          <a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#compare">До и после</a><a href="#steps">Этапы работы</a><a href="#contact">Контакты</a>
+        </nav>
+        <a class="number" href="tel:+79775837061" aria-label="Позвонить 8 977 583 70 61"><svg><use href="#phone"/></svg><span>8 977 583-70-61</span></a>
+        <button class="menu circle" data-open="navigation" aria-label="Открыть меню"><i></i><i></i></button>
+      </header>
+      <div class="hero-copy">
+        <div class="eyebrow">От проекта до ключей</div>
+        <h1><span>Строим дома.</span> <span>Ремонтируем</span> <span>квартиры.</span></h1>
+        <button class="cta" data-open="order">Обсудить проект<svg><use href="#phone"/></svg></button>
+      </div>
+      <div class="spots" aria-label="Детали проекта">
+        <button class="spot" aria-expanded="false"><svg><use href="#cross"/></svg><span></span></button>
+        <button class="spot" aria-expanded="false"><svg><use href="#cross"/></svg><span></span></button>
+      </div>
+      <div class="hero-bottom">
+        <div class="carousel" role="group" aria-label="Сменить вид">
+          <button class="circle prev" aria-label="Предыдущий вид"><svg><use href="#chev"/></svg></button>
+          <button class="circle next" aria-label="Следующий вид"><svg><use href="#chev"/></svg></button>
+          <div class="progress" aria-live="polite"><span id="current">01</span><div><i></i></div><span>03</span><span class="sr" id="scene-name">Загородный дом, визуализация</span></div>
+        </div>
+        <button class="watch" data-open="film">
+          <span class="poster"><img src="assets/sauna.webp" alt=""><i><svg><use href="#play"/></svg></i></span>
+          <span>Видео с объекта<small>СПА-комплекс · 0:34</small></span>
+        </button>
+      </div>
+    </section>
+    <section class="block" id="services">
+      <div class="eyebrow">Услуги</div>
+      <div class="split">
+        <div class="service-copy">
+          <h2>Дом и квартира&nbsp;—<br>одна команда</h2>
+          <div class="service-list">
+            <details open><summary>Строительство домов</summary><p>Продумываем планировку и посадку дома на участке. Возводим коробку, монтируем кровлю и остекление, проводим коммуникации и выполняем отделку.</p></details>
+            <details><summary>Ремонт квартир</summary><p>От демонтажа и новых перегородок до укладки пола и монтажа света. Заранее согласуем, где будут мебель, розетки и выводы для техники.</p></details>
+            <details><summary>Дизайн интерьера</summary><p>Собираем план расстановки мебели, подбираем материалы и свет. Переносим решения на чертежи для строителей.</p></details>
+            <details><summary>Коммерческие помещения</summary><p>Обустраиваем залы ресторанов и зоны отдыха. Увязываем отделку с вентиляцией, освещением и расположением оборудования.</p></details>
+          </div>
+        </div>
+        <figure class="model">
+          <canvas id="building" aria-label="Объёмная модель загородного дома. Для поворота используйте клавиши влево и вправо или потяните мышью." tabindex="0"></canvas>
+          <figcaption><span>3D-модель дома</span><button class="outline" id="explode" aria-pressed="false">Разобрать по этажам</button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block dark" id="projects">
+      <div class="eyebrow">Портфолио</div>
+      <div class="heading"><h2>Проекты студии</h2><div class="filters" role="group" aria-label="Показать проекты"><button aria-pressed="true" data-filter="all">Все</button><button aria-pressed="false" data-filter="photo">На объекте</button><button aria-pressed="false" data-filter="concept">Визуализации</button></div></div>
+      <div class="projects">
+        <button data-project="0" data-type="concept"><div><img loading="lazy" src="assets/house.webp" alt="Двухэтажный дом с террасой среди сосен"></div><small>Визуализация</small><strong>Дом в сосновом лесу</strong></button>
+        <button data-project="1" data-type="concept"><div><img loading="lazy" src="assets/flat.webp" alt="Светлая гостиная с видом на город"></div><small>Визуализация</small><strong>Городская квартира</strong></button>
+        <button data-project="2" data-type="photo"><div><img loading="lazy" src="assets/dining.webp" alt="Зал ресторана в лучах солнца"></div><small>Фото с объекта</small><strong>Ресторан «Иль Патио»</strong></button>
+        <button data-project="3" data-type="photo"><div><img loading="lazy" src="assets/spa.webp" alt="Лестница с видом на зону отдыха"></div><small>Фото с объекта</small><strong>СПА-комплекс</strong></button>
+      </div>
+    </section>
+    <section class="block split comparison" id="compare">
+      <div>
+        <div class="eyebrow">До и после</div>
+        <h2>Ресторан<br>«Иль Патио»</h2>
+        <div class="filters" role="group" aria-label="Выбрать зону ресторана"><button data-pair="hall" aria-pressed="true">Зал</button><button data-pair="bar" aria-pressed="false">Барная стойка</button></div>
+        <p id="pair-description" aria-live="polite">В зале сохранили открытый потолок. За тёплый свет отвечают подвесы над столами, а за мягкий дневной — полупрозрачные шторы вдоль окон.</p>
+        <p class="hint">Передвиньте разделитель, чтобы сравнить этап отделки и готовый интерьер.</p>
+      </div>
+      <div class="compare-view">
+        <img loading="lazy" src="assets/hall.webp" alt="Готовый интерьер ресторана" id="after-photo">
+        <img loading="lazy" src="assets/hall-before.webp" alt="Ресторан во время ремонта" id="before-photo">
+        <b>До</b><b>После</b><div class="divider"><i><svg class="prev"><use href="#chev"/></svg><svg><use href="#chev"/></svg></i></div>
+        <input type="range" min="0" max="100" value="42" aria-label="Доля фотографии до ремонта">
+      </div>
+    </section>
+    <section class="block steps" id="steps">
+      <div class="eyebrow">Этапы работы</div>
+      <h2>От замера до сдачи</h2>
+      <div class="step-list">
+        <article><h3>Знакомство</h3><p>Обсуждаем объект, бюджет и пожелания. Изучаем план и договариваемся о замере.</p></article>
+        <article><h3>Проект и смета</h3><p>Согласуем планировку, материалы, стоимость работ и последовательность этапов.</p></article>
+        <article><h3>Работы на объекте</h3><p>Выполняем строительные и инженерные работы. Проверяем скрытые узлы до чистовой отделки.</p></article>
+        <article><h3>Приёмка</h3><p>Вместе осматриваем отделку, проверяем свет и сантехнику. Устраняем замечания и передаём ключи.</p></article>
+      </div>
+    </section>
+    <footer class="block dark" id="contact">
+      <div class="eyebrow">Контакты</div>
+      <h2>Обсудим ваш проект?</h2>
+      <a class="big-phone" href="tel:+79775837061">8 977 583-70-61</a>
+      <div class="foot"><a class="brand" href="#home"><img src="assets/mark.svg" alt=""><span>Студия<br>ремонта</span></a><a href="#home">Наверх</a></div>
+    </footer>
+  </main>
+  <dialog id="order" aria-labelledby="order-title">
+    <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <div class="eyebrow">Студия ремонта</div><h2 id="order-title">Обсудить проект</h2>
+    <p>Расскажите, где находится объект, какая у него площадь и что планируете сделать.</p>
+    <div class="contact-row"><a href="tel:+79775837061">8 977 583-70-61</a><button class="circle" id="copy-phone" aria-label="Скопировать номер"><svg><use href="#copy"/></svg></button></div>
+    <span role="status" id="copy-status"></span>
+    <a class="cta" href="tel:+79775837061">Позвонить<svg><use href="#phone"/></svg></a>
+    <a class="outline" href="sms:+79775837061">Написать СМС</a>
+  </dialog>
+  <dialog id="navigation" aria-label="Меню"><button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button><nav></nav><a href="tel:+79775837061">8 977 583-70-61</a></dialog>
+  <dialog id="film" aria-label="Видеоэкскурсия по СПА-комплексу"><button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button><video playsinline controls preload="none" poster="assets/mosaic.webp" src="assets/spa-tour.mp4" aria-label="Лестница, холл, сауна, хаммам и массажный кабинет СПА"></video></dialog>
+  <dialog id="gallery" aria-labelledby="project-title">
+    <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <div class="gallery-photo"><img alt=""><button class="circle prev" aria-label="Предыдущее фото"><svg><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующее фото"><svg><use href="#chev"/></svg></button></div>
+    <div class="gallery-info"><small></small><h2 id="project-title"></h2><p></p></div>
+  </dialog>
+</body>
+</html>
