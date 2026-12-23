@@ -18,15 +18,16 @@
   <meta property="og:image:alt" content="Современный дом в сосновом лесу на закате">
   <meta property="og:title" content="Студия ремонта — от проекта до ключей">
   <meta property="og:description" content="Строительство домов, ремонт квартир и коммерческих пространств. Фото и видео с объектов.">
-  <link rel="canonical" href="https://andxsexai.github.io/studio-remonta/">
-  <meta property="og:url" content="https://andxsexai.github.io/studio-remonta/">
-  <meta property="og:image" content="https://andxsexai.github.io/studio-remonta/assets/preview.jpg">
+  <link rel="canonical" href="https://studioremonta.ru/">
+  <meta property="og:url" content="https://studioremonta.ru/">
+  <meta property="og:image" content="https://studioremonta.ru/assets/preview.jpg">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="preload" href="assets/house.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/house-1200.webp" media="(max-width: 900px)" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/house.webp" media="(min-width: 901px)" as="image" fetchpriority="high">
   <link rel="preload" href="assets/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="studio.js?v=2"></script>
-  <script defer src="space.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="studio.js?v=3"></script>
+  <script defer src="space.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,9 +40,9 @@
   <main>
     <section id="home" class="hero" aria-label="Студия ремонта">
       <div class="backdrop" aria-hidden="true">
-        <img class="scene active" src="assets/house.webp" fetchpriority="high" alt="">
-        <img class="scene" src="assets/flat.webp" fetchpriority="low" alt="">
-        <img class="scene" src="assets/spa.webp" fetchpriority="low" alt="">
+        <picture><source media="(max-width: 900px)" srcset="assets/house-1200.webp"><img class="scene active" src="assets/house.webp" fetchpriority="high" alt=""></picture>
+        <img class="scene" data-src="assets/flat.webp" data-small="assets/flat-1200.webp" alt="">
+        <img class="scene" data-src="assets/spa.webp" alt="">
       </div>
       <div class="shade"></div>
       <canvas id="molecules" aria-hidden="true"></canvas>
@@ -56,7 +57,10 @@
       <div class="hero-copy">
         <div class="eyebrow">От проекта до ключей</div>
         <h1><span>Строим дома.</span> <span>Ремонтируем</span> <span>квартиры.</span></h1>
-        <button class="cta" data-open="order">Обсудить проект<svg><use href="#phone"/></svg></button>
+        <div class="hero-actions">
+          <button class="cta" data-open="order">Обсудить проект<svg><use href="#phone"/></svg></button>
+          <a class="tour" href="#compare">До и после<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+        </div>
       </div>
       <div class="spots" aria-label="Детали проекта">
         <button class="spot" aria-expanded="false"><svg><use href="#cross"/></svg><span></span></button>
@@ -66,7 +70,7 @@
         <div class="carousel" role="group" aria-label="Сменить вид">
           <button class="circle prev" aria-label="Предыдущий вид"><svg><use href="#chev"/></svg></button>
           <button class="circle next" aria-label="Следующий вид"><svg><use href="#chev"/></svg></button>
-          <div class="progress" aria-live="polite"><span id="current">01</span><div><i></i></div><span>03</span><span class="sr" id="scene-name">Загородный дом, визуализация</span></div>
+          <div class="progress" aria-live="polite"><span id="current">01</span><div><i></i></div><span>03</span><span id="scene-name">Загородный дом, визуализация</span></div>
         </div>
         <button class="watch" data-open="film">
           <span class="poster"><img src="assets/sauna.webp" alt=""><i><svg><use href="#play"/></svg></i></span>
@@ -88,7 +92,7 @@
         </div>
         <figure class="model">
           <canvas id="building" aria-label="Объёмная модель загородного дома. Для поворота используйте клавиши влево и вправо или потяните мышью." tabindex="0"></canvas>
-          <figcaption><span>3D-модель дома</span><button class="outline" id="explode" aria-pressed="false">Разобрать по этажам</button></figcaption>
+          <figcaption><span>3D-модель дома<small>Потяните, чтобы повернуть</small></span><button class="outline" id="explode" aria-pressed="false">Разобрать по этажам</button></figcaption>
         </figure>
       </div>
     </section>
@@ -96,8 +100,8 @@
       <div class="eyebrow">Портфолио</div>
       <div class="heading"><h2>Проекты студии</h2><div class="filters" role="group" aria-label="Показать проекты"><button aria-pressed="true" data-filter="all">Все</button><button aria-pressed="false" data-filter="photo">На объекте</button><button aria-pressed="false" data-filter="concept">Визуализации</button></div></div>
       <div class="projects">
-        <button data-project="0" data-type="concept"><div><img loading="lazy" src="assets/house.webp" alt="Двухэтажный дом с террасой среди сосен"></div><small>Визуализация</small><strong>Дом в сосновом лесу</strong></button>
-        <button data-project="1" data-type="concept"><div><img loading="lazy" src="assets/flat.webp" alt="Светлая гостиная с видом на город"></div><small>Визуализация</small><strong>Городская квартира</strong></button>
+        <button data-project="0" data-type="concept"><div><img loading="lazy" src="assets/house-1200.webp" alt="Двухэтажный дом с террасой среди сосен"></div><small>Визуализация</small><strong>Дом в сосновом лесу</strong></button>
+        <button data-project="1" data-type="concept"><div><img loading="lazy" src="assets/flat-1200.webp" alt="Светлая гостиная с видом на город"></div><small>Визуализация</small><strong>Городская квартира</strong></button>
         <button data-project="2" data-type="photo"><div><img loading="lazy" src="assets/dining.webp" alt="Зал ресторана в лучах солнца"></div><small>Фото с объекта</small><strong>Ресторан «Иль Патио»</strong></button>
         <button data-project="3" data-type="photo"><div><img loading="lazy" src="assets/spa.webp" alt="Лестница с видом на зону отдыха"></div><small>Фото с объекта</small><strong>СПА-комплекс</strong></button>
       </div>
@@ -109,6 +113,7 @@
         <div class="filters" role="group" aria-label="Выбрать зону ресторана"><button data-pair="hall" aria-pressed="true">Зал</button><button data-pair="bar" aria-pressed="false">Барная стойка</button></div>
         <p id="pair-description" aria-live="polite">В зале сохранили открытый потолок. За тёплый свет отвечают подвесы над столами, а за мягкий дневной — полупрозрачные шторы вдоль окон.</p>
         <p class="hint">Передвиньте разделитель, чтобы сравнить этап отделки и готовый интерьер.</p>
+        <button class="outline" data-open="order">Обсудить ремонт <svg><use href="#phone"/></svg></button>
       </div>
       <div class="compare-view">
         <img loading="lazy" src="assets/hall.webp" alt="Готовый интерьер ресторана" id="after-photo">
@@ -138,7 +143,7 @@
     <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="privacy-title">Данные и cookies</h2>
     <p>Лендинг не устанавливает cookies, не сохраняет настройки в браузере и не использует рекламные или аналитические счётчики. Фотографии, видео и шрифты загружаются с сайта студии.</p>
-    <p>Сайт размещён на GitHub Pages. Для защиты сервиса GitHub записывает IP-адреса посетителей в технический журнал. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Подробнее у GitHub</a></p>
+    <p>Основной сайт размещён на хостинге Рег.ру, резервная версия — на GitHub Pages. Хостинг может записывать IP-адрес и время запроса в технический журнал.</p>
     <p>Кнопки звонка и СМС открывают приложение на вашем устройстве. Сайт не сохраняет ваш номер и текст сообщения.</p>
   </dialog>
   <dialog id="order" aria-labelledby="order-title">
@@ -155,7 +160,7 @@
   <dialog id="gallery" aria-labelledby="project-title">
     <button class="close circle" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <div class="gallery-photo"><img alt=""><button class="circle prev" aria-label="Предыдущее фото"><svg><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующее фото"><svg><use href="#chev"/></svg></button></div>
-    <div class="gallery-info"><small></small><h2 id="project-title"></h2><p></p></div>
+    <div class="gallery-info"><small aria-live="polite"></small><h2 id="project-title"></h2><p></p><button class="cta" data-open="order">Обсудить похожий проект<svg><use href="#phone"/></svg></button></div>
   </dialog>
 </body>
 </html>

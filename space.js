@@ -2,16 +2,20 @@
 // Both scenes use CSS pixels and pause outside the viewport.
 function surface(canvas,paint) {
   const ctx=canvas.getContext('2d');
-  let width=0,height=0,visible=false,frame=0;
+  if (!ctx) return ()=>{};
+  let width=0,height=0,visible=false,frame=0,last=0;
   function redraw(){
     frame=0;
-    if(visible && width && height && paint(ctx,width,height)) request();
+    const now=performance.now();
+    const dt=Math.min(3,(now-last)/(1000/60)) || 1;
+    last=now;
+    if(visible && width && height && paint(ctx,width,height,dt)) request();
   }
   function request(){if(!frame&&visible)frame=requestAnimationFrame(redraw);}
   new ResizeObserver(([entry])=>{
     width=entry.contentRect.width;
     height=entry.contentRect.height;
-    const dpr=Math.min(devicePixelRatio,2);
+    const dpr=Math.min(devicePixelRatio,canvas.id==='molecules'?1.25:2);
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);request();
   }).observe(canvas);
@@ -26,7 +30,7 @@ function constellation(){
     azimuth:i*2.39996,radius:26+Math.sqrt(i/36)*112,depth:Math.sin(i*9.4),seed:Math.random()*6.28
   }));
   const draw=surface($('#molecules'),(ctx,w,h)=>{
-    ctx.clearRect(0,0,w,h);
+    ctx.clearRect(x-215,y-215,430,430);
     if(reduced.matches)return false;
     const time=performance.now()/1000;
     strength+=((active?1:0)-strength)*.09;
@@ -41,9 +45,10 @@ function constellation(){
     });
     vertices.forEach(([px,py,r],i)=>{
       for(let j=i+1;j<vertices.length;j++){
-        const [qx,qy]=vertices[j],d=Math.hypot(px-qx,py-qy);
+        const [qx,qy]=vertices[j],square=(px-qx)**2+(py-qy)**2;
         const limit=67-gather*32;
-        if(d>limit)continue;
+        if(square>limit*limit)continue;
+        const d=Math.sqrt(square);
         ctx.strokeStyle='rgba(255,230,183,'+strength*(1-d/limit)*.42+')';
         ctx.lineWidth=.75;
         ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(qx,qy);ctx.stroke();
@@ -61,7 +66,7 @@ function constellation(){
     focus=!!node;
     tx=(target?target.left+target.width*.5:e.clientX)-box.left;
     ty=(target?target.top+target.height*.5:e.clientY)-box.top;
-    if(!active){x=tx;y=ty;}
+    if(!active&&strength<.01){x=tx;y=ty;}
     active=true;
     background.style.setProperty('--dx',(0.5-tx/box.width)*16+'px');
     background.style.setProperty('--dy',(0.5-ty/box.height)*11+'px');
@@ -79,9 +84,9 @@ function architecture(){
   const canvas=$('#building'),button=$('#explode');
   let angle=-.56,desired=angle,drag=null,opened=false,gap=0,hover=false;
   // Axis-aligned solids, projected from a movable orthographic camera.
-  const draw=surface(canvas,(ctx,w,h)=>{
+  const draw=surface(canvas,(ctx,w,h,dt)=>{
     const distance=opened?1:(hover && !reduced.matches ? .14 : 0);
-    const factor=reduced.matches?1:.115;
+    const factor=reduced.matches?1:1-Math.pow(.885,dt);
     gap+=(distance-gap)*factor;angle+=(desired-angle)*factor;
     const unit=Math.min(w/17,h/(14+gap*4.3));
     const sin=Math.sin(angle),cos=Math.cos(angle),elevation=.39;
@@ -142,18 +147,19 @@ function architecture(){
     opened=!opened;button.setAttribute('aria-pressed',String(opened));
     button.textContent=opened?'Собрать дом':'Разобрать по этажам';draw();
   };
-  canvas.onpointerenter=()=>{hover=fine.matches;draw();};
-  canvas.onpointerleave=()=>{hover=false;draw();};
+  let restingAngle=angle;
+  canvas.onpointerenter=()=>{hover=fine.matches;restingAngle=desired;draw();};
+  canvas.onpointerleave=()=>{hover=false;if(!drag)desired=restingAngle;draw();};
   canvas.onpointerdown=e=>{drag={x:e.clientX,angle:desired};canvas.setPointerCapture(e.pointerId);};
   canvas.onpointermove=e=>{
-    if(drag)desired=drag.angle-(e.clientX-drag.x)*.012;
-    else if(fine.matches&&!reduced.matches)desired=angle+(.5-e.offsetX/canvas.clientWidth)*.12;
+    if(drag)restingAngle=desired=drag.angle-(e.clientX-drag.x)*.012;
+    else if(fine.matches&&!reduced.matches)desired=restingAngle+(.5-e.offsetX/canvas.clientWidth)*.58;
     draw();
   };
   canvas.onlostpointercapture=()=>drag=null;
   canvas.onkeydown=e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      e.preventDefault();desired+=e.key==='ArrowLeft' ? .35 : -.35;draw();
+      e.preventDefault();desired+=e.key==='ArrowLeft' ? .35 : -.35;restingAngle=desired;draw();
     }
   };
 }

@@ -8,9 +8,18 @@ const scenes = [
   {name:'Городская квартира, визуализация',markers:[[58,42,'Фактурная штукатурка'],[79,68,'Натуральный текстиль']]},
   {name:'СПА-комплекс, фото с объекта',markers:[[64,32,'Деревянные рейки'],[78,63,'Зона отдыха']]}
 ];
-let sceneIndex = 0;
-function setScene(next) {
-  sceneIndex = (next + scenes.length) % scenes.length;
+let sceneIndex = 0, requestedScene = 0;
+async function setScene(next) {
+  const index = requestedScene = (next + scenes.length) % scenes.length;
+  const image = $$('.scene')[index];
+  if (image.dataset.src) {
+    const src = innerWidth <= 900 && image.dataset.small || image.dataset.src;
+    if (image.getAttribute('src') !== src) image.src = src;
+    try { await image.decode(); }
+    catch { if (!image.naturalWidth) return; }
+    if (requestedScene !== index) return;
+  }
+  sceneIndex = index;
   const scene = scenes[sceneIndex];
   $$('.scene').forEach((image,i)=>image.classList.toggle('active',i===sceneIndex));
   $$('.spot').forEach((spot,i)=>{
@@ -27,8 +36,8 @@ function setScene(next) {
   $('.hero').dataset.scene=sceneIndex;
 }
 setScene(0);
-$('.carousel .prev').onclick=()=>setScene(sceneIndex-1);
-$('.carousel .next').onclick=()=>setScene(sceneIndex+1);
+$('.carousel .prev').onclick=()=>setScene(requestedScene-1);
+$('.carousel .next').onclick=()=>setScene(requestedScene+1);
 document.addEventListener('click',evt=>{
   const hit=evt.target.closest('.spot');
   $$('.spot').forEach(spot=>spot.setAttribute('aria-expanded',String(hit===spot && spot.getAttribute('aria-expanded')!=='true')));
@@ -45,25 +54,28 @@ function swipe(element,change) {
     start=null;
   },{passive:true});
 }
-swipe($('.hero'),delta=>setScene(sceneIndex+delta));
+swipe($('.hero'),delta=>setScene(requestedScene+delta));
 $('#navigation nav').replaceChildren(...$$('header nav a').map(link=>link.cloneNode(true)));
 $$('[data-open]').forEach(button=>button.onclick=()=>{
   const dialog=document.getElementById(button.dataset.open);
+  button.closest('dialog')?.close();
   dialog.showModal();
+  dialog.scrollTop=0;
   if(dialog.id==='film') $('video').play().catch(()=>{});
 });
 $$('dialog').forEach(dialog=>{
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{
     const r=dialog.getBoundingClientRect();
-    if(e.target.closest('a[href^="#"]')||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+    const backdrop=e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+    if(e.target.closest('a[href^="#"]')||backdrop)dialog.close();
   });
 });
 $('#film').onclose=()=>{ $('video').pause(); $('video').currentTime=0; };
 $('#order').onclose=()=>$('#copy-status').textContent='';
 $('#copy-phone').onclick=async()=>{
   try{
-    await navigator.clipboard.writeText('+79775837061');
+    await navigator.clipboard.writeText($('.contact-row a').href.slice(4));
     $('#copy-status').textContent='Номер скопирован';
   }catch{
     const range=document.createRange();
@@ -129,7 +141,7 @@ document.addEventListener('keydown',e=>{
   const delta=e.key==='ArrowRight'?1:-1;
   if($('#gallery').open)photo(delta);
   else if(!$('#home').contains(e.target) && e.target!==document.body)return;
-  else if(!document.querySelector('dialog[open]') && scrollY<innerHeight/2)setScene(sceneIndex+delta);
+  else if(!document.querySelector('dialog[open]') && scrollY<innerHeight/2)setScene(requestedScene+delta);
 });
 const range=$('.compare-view input');
 range.oninput=()=>{

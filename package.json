@@ -1,6 +1,10 @@
 {
-  "name":"studio-remonta",
-  "version":"1.0.0",
-  "private":true,
-  "scripts":{"preview":"python3 -m http.server 4397 --bind 127.0.0.1","check":"node --check studio.js && node --check space.js"}
+  "name": "studio-remonta",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "preview": "python3 -m http.server 4397 --bind 127.0.0.1",
+    "check": "node --check studio.js && node --check space.js && node build.mjs --check",
+    "build": "node --check studio.js && node --check space.js && node build.mjs"
+  }
 }
